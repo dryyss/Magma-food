@@ -376,7 +376,7 @@ const mq = (id, list) => { const a = list.filter(Boolean).map(t => `<span>${t}</
 function applyFlags() {
   $$('[data-f]').forEach(e => e.hidden = !on(e.dataset.f));
   $$('[data-nf]').forEach(e => e.hidden = on(e.dataset.nf));
-  mq('#mq1', ['Cuit au feu de bois', 'Broche maison', 'Marinée 48 h', 'Frites maison', on('ordering') && 'Click & collect', 'Halal']);
+  mq('#mq1', ['30 ans de savoir-faire', 'Cuit au feu de bois', 'Broche maison', 'Marinée 48 h', 'Frites maison', on('ordering') && 'Click & collect', 'Halal']);
   mq('#mq2', ['Mag Cheddar', 'Mag Fêta', 'Mag Börek', 'Mag Bomb', 'Pidé kebab', 'Tiramisu maison']);
   mq('#mq3', [on('ordering') ? 'Je commande' : 'Je réserve', 'À emporter', 'Sur place', 'Sans attendre', on('onlinePay') && 'Paiement en ligne']);
   if (st.club && $('#clubForm')) $('#clubForm').innerHTML = '<p class="disp" style="font-size:30px;margin:0">Bienvenue dans le club 🔥</p>';
