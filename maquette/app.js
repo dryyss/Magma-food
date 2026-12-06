@@ -20,15 +20,20 @@ const CRousty = Object.values(ITEMS).find(i => i.n === 'Mag Cheddar');
 const PLANS = { essentiel: { l: 'Essentiel', p: 140000 }, pro: { l: 'Pro', p: 190000 }, premium: { l: 'Premium', p: 320000 } };
 const RANK = { essentiel: 0, pro: 1, premium: 2 };
 const FEAT = {
-  onlineBooking: { l: 'Réservation en ligne avec créneaux et confirmation', from: 'pro' },
-  menuEditor: { l: 'Modification de la carte et des prix par le restaurant', from: 'pro' },
-  availability: { l: 'Mise en épuisé rapide d’un plat', from: 'pro' },
-  reviews: { l: 'Avis Google affichés sur le site', from: 'pro' },
-  ordering: { l: 'Commande en ligne click & collect', from: 'premium' },
-  onlinePay: { l: 'Paiement en ligne ou sur place', from: 'premium' },
-  tracking: { l: 'Suivi de commande en temps réel', from: 'premium' },
-  reorder: { l: 'Recommander en un clic', from: 'premium' },
-  stats: { l: 'Statistiques de vente', from: 'premium' },
+  onlineBooking: { l: 'Réservation en ligne avec créneaux et confirmation', from: 'pro', price: 40000 },
+  menuEditor: { l: 'Modification de la carte et des prix par le restaurant', from: 'pro', price: 40000 },
+  availability: { l: 'Mise en épuisé rapide d’un plat', from: 'pro', price: 0, with: 'menuEditor' },
+  reviews: { l: 'Avis Google affichés sur le site', from: 'pro', price: 10000 },
+  ordering: { l: 'Commande en ligne click & collect', from: 'premium', price: 100000 },
+  onlinePay: { l: 'Paiement en ligne ou sur place', from: 'premium', price: 40000 },
+  tracking: { l: 'Suivi de commande en temps réel', from: 'premium', price: 20000 },
+  stats: { l: 'Statistiques de vente', from: 'premium', price: 20000 },
+  reorder: { l: 'Recommander en un clic', from: 'premium', price: 10000 },
+  delivery: { l: 'Livraison : villes, frais, fiche livreur', from: 'option', price: 60000 },
+  loyalty: { l: 'Programme de fidélité à points', from: 'option', price: 60000 },
+  english: { l: 'Version anglaise', from: 'option', price: 49000, ghost: true },
+  qrTable: { l: 'Carte QR code à table', from: 'option', price: 29000, ghost: true },
+  promoCodes: { l: 'Codes promo', from: 'option', price: 25000 },
 };
 const PROMO = 'DEMO10';
 
@@ -145,9 +150,9 @@ function footToday() {
 }
 
 /* ---------- panier ---------- */
-let cart = [], mode = 'emporter', city = 'Argenteuil', slot = '', pay = 'cb';
+let cart = [], mode = 'emporter', city = 'Saint-Gratien', slot = '', pay = 'cb';
 const form = { name: '', tel: '', email: '', addr: '', cp: '', comment: '', promo: '' };
-const CITIES = { 'Argenteuil': 0, 'Sannois': 0, 'Saint-Gratien': 0, 'Bezons': 250, 'Cormeilles-en-Parisis': 250, 'Ermont': 250, 'Colombes': 350 };
+const CITIES = { 'Saint-Gratien': 0, 'Sannois': 0, 'Enghien-les-Bains': 0, 'Ermont': 250, 'Eaubonne': 250, 'Épinay-sur-Seine': 250 };
 function slots() {
   const out = [], n = new Date(), lead = st.prep + (mode === 'livraison' ? 30 : 0);
   for (let d = 0; d < 3 && out.length < 16; d++) {
@@ -360,14 +365,16 @@ function simulate() {
 /* ---------- panneau devis ---------- */
 function renderDemo() {
   $('#demoPlan').textContent = PLANS[st.plan].l;
-  const row = k => { const d = FEAT[k], inc = d.from !== 'option' && RANK[st.plan] >= RANK[d.from]; return `<div class="frow"><span>${d.l}${d.ghost ? ' <em>(non visible dans la maquette)</em>' : ''}</span><em>${d.from === 'option' ? '+' + E0(d.price) : inc ? 'inclus' : on(k) ? 'hors formule' : ''}</em>${sw(`data-feat="${k}"`, on(k), d.l)}</div>`; };
+  const row = k => { const d = FEAT[k], inc = d.from !== 'option' && RANK[st.plan] >= RANK[d.from]; return `<div class="frow"><span>${d.l}${d.ghost ? ' <em>(non visible dans la maquette)</em>' : ''}</span><em>${inc ? 'inclus' : d.price ? '+' + E0(d.price) : 'avec la carte'}</em>${sw(`data-feat="${k}"`, on(k), d.l)}</div>`; };
   const grp = (t, from) => `<h4>${t}</h4>` + Object.keys(FEAT).filter(k => FEAT[k].from === from).map(row).join('');
   $('#demoBody').innerHTML = `<p class="note" style="margin-top:0">Choisissez une formule, puis activez ou coupez chaque fonctionnalité : le site et l’espace restaurant s’adaptent en direct.</p>
   <div class="plans">${Object.entries(PLANS).map(([k, p]) => `<button class="${k === st.plan ? 'on' : ''}" data-plan="${k}">${p.l}<span>${E0(p.p)}</span></button>`).join('')}</div>
-  <div class="fl"><p class="note" style="margin:14px 0 0"><b>Toujours inclus :</b> site sur mesure à votre nom, carte complète avec photos, demande de réservation, boutons appel et itinéraire, référencement local et fiche Google.</p>${grp('Dès la formule Pro', 'pro')}${grp('Formule Premium', 'premium')}</div>`;
-  const opt = Object.keys(FEAT).filter(k => FEAT[k].from === 'option' && on(k)).reduce((s, k) => s + FEAT[k].price, 0);
-  const extra = Object.keys(FEAT).filter(k => FEAT[k].from !== 'option' && on(k) && RANK[st.plan] < RANK[FEAT[k].from]).length;
-  $('#demoFoot').innerHTML = `<div class="quote"><span>Total</span><span>${E0(PLANS[st.plan].p + opt)}</span></div><p class="note" style="margin:2px 0 10px">Formule ${PLANS[st.plan].l}${opt ? ' + ' + E0(opt) + ' d’options' : ''}${extra ? `. ${extra} fonctionnalité${extra > 1 ? 's' : ''} hors formule, à chiffrer` : ''}.</p>
+  <div class="fl"><p class="note" style="margin:14px 0 0"><b>Toujours inclus :</b> site sur mesure à votre nom, carte complète avec photos, demande de réservation, boutons appel et itinéraire, référencement local et fiche Google.</p>${grp('Dès la formule Pro', 'pro')}${grp('Formule Premium', 'premium')}${grp('Options à la carte', 'option')}</div>`;
+  const opt = Object.keys(FEAT).filter(k => on(k) && (FEAT[k].from === 'option' || RANK[st.plan] < RANK[FEAT[k].from])).reduce((s, k) => s + FEAT[k].price, 0);
+  const extra = 0;
+  const cost = plan => PLANS[plan].p + Object.keys(FEAT).filter(k => on(k) && (FEAT[k].from === 'option' || RANK[plan] < RANK[FEAT[k].from])).reduce((s, k) => s + FEAT[k].price, 0);
+  const best = Object.keys(PLANS).filter(k => RANK[k] > RANK[st.plan] && cost(k) < cost(st.plan)).sort((x, y) => cost(x) - cost(y))[0];
+  $('#demoFoot').innerHTML = `<div class="quote"><span>Total</span><span>${E0(PLANS[st.plan].p + opt)}</span></div><p class="note" style="margin:2px 0 10px">Formule ${PLANS[st.plan].l}${opt ? ' + ' + E0(opt) + ' d’options à l’unité' : ''}.${best ? ` <b style="color:var(--teal)">La formule ${PLANS[best].l} revient moins cher : ${E0(cost(best))}.</b>` : ''}</p>
   <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn w" style="font-size:17px;padding:10px 14px 8px" href="#/restaurant" data-close>Espace restaurant</a><button class="btn o" style="font-size:17px;padding:10px 14px 8px" data-reset>Remettre à zéro</button></div>`;
 }
 
