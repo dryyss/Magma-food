@@ -10,4 +10,4 @@ Site statique dans `maquette/` (HTML, CSS, JS, sans build), déployé tel quel s
 - Panneau « Devis » (onglet à gauche) : formules Essentiel 1 400 €, Pro 1 900 €, Premium 3 200 €, le site s'adapte en direct
 - Lien direct par formule : `?formule=essentiel`, `?formule=pro`, `?formule=premium` ; masquer le panneau : `?demo=0`
 
-À faire avant la version finale : photos HD, prix comptoir des rubriques « Du four » et « Assiettes » (repris d'Uber Eats), mentions légales.
+Photos : reprises du compte Instagram @magma_restaurants. À faire avant la version finale : prix comptoir des rubriques « Du four » et « Assiettes » (repris d'Uber Eats), mentions légales.

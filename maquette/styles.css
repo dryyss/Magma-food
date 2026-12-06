@@ -422,5 +422,5 @@ html.cc :is(input,textarea,select){cursor:auto!important}
 /* Magma : photos, poids Anton */
 h1,h2,h3,h4,.disp,.btn,.nav a.l,.cartbtn{font-weight:400!important}
 img.photo{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
-.hero-photo{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,14,12,.55),rgba(18,14,12,.92)),url(assets/photos/hero.jpg) center/cover}
+.hero-photo{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,14,12,.55),rgba(18,14,12,.92)),url(assets/photos/broche-feu.jpg) center/cover}
 .hero{position:relative;isolation:isolate}
