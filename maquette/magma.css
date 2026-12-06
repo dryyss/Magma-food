@@ -139,3 +139,10 @@ footer::before{display:none}
 .item:not(:has(img)) .badge{position:static;align-self:flex-start;margin:16px 16px 0}
 .item:not(:has(img)) h3{padding-top:10px}
 .item:not(:has(img)){align-self:start}
+.modal{border-radius:10px;border:1px solid #333;background:#141414}
+.mhead{display:block!important}
+.mhead img.photo{width:100%!important;height:auto!important;aspect-ratio:4/3;border-radius:6px!important;margin:6px 0 12px}
+.mhead svg{display:none}
+.mhead .note{display:block}
+.grp h4{font:700 20px var(--disp)}
+.chip,.ch,.opt{border-radius:6px}
