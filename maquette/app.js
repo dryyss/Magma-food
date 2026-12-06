@@ -53,7 +53,7 @@ const isOut = it => st.soldout.includes(it.id);
 function rng(seed) { let s = 7; for (const ch of seed) s = (Math.imul(s, 31) + ch.charCodeAt(0)) >>> 0; return () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296); }
 function art(it) {
   if (it.img) return `<img src="${it.img}" alt="" loading="lazy" class="photo">`;
-  return kebabArt(it);
+  return '';
 }
 function artOld(it) {
   const n = it.n.toLowerCase(), r = rng(it.n), f = x => x.toFixed(1);
@@ -186,13 +186,13 @@ function renderCart() {
   const n = count();
   $('#cartN').textContent = n;
   const mb = $('#mbarBtn');
-  mb.textContent = n ? `Mon panier · ${E(totals().tot)}` : on('ordering') ? 'Je commande 🔥' : 'Réserver une table';
+  mb.textContent = n ? `Mon panier · ${E(totals().tot)}` : on('ordering') ? 'Commander' : 'Réserver une table';
   mb.setAttribute('href', on('ordering') ? '#carte' : '#reserver');
   mb.dataset.cart = n ? '1' : '';
   const body = $('#cartBody'), foot = $('#cartFoot');
   if (!n) {
     const last = st.orders.find(o => o.st !== -1);
-    body.innerHTML = `<div class="empty"><div class="big-e">🔥</div><p>Ton panier est vide.<br>Ajoute un plat depuis la carte.</p>${on('reorder') && last ? `<button class="btn w" data-reorder="${last.no}">Recommander ma dernière commande</button>` : ''}</div>`;
+    body.innerHTML = `<div class="empty"><p>Votre panier est vide.<br>Ajoutez un plat depuis la carte.</p>${on('reorder') && last ? `<button class="btn w" data-reorder="${last.no}">Recommander ma dernière commande</button>` : ''}</div>`;
     foot.innerHTML = ''; return;
   }
   const t = totals(), S = t.S;
@@ -220,9 +220,9 @@ function checkout(btn) {
   const need = (id, msg) => { if (form[id].trim()) return true; toast(msg); const el = $('#f-' + id); el && el.focus(); return false; };
   if (mode === 'livraison') {
     if (city === 'x') { toast('On ne livre pas encore cette ville. Passe en « À emporter » ?'); return; }
-    if (!need('addr', 'Ajoute ton adresse de livraison') || !need('cp', 'Ajoute ton code postal')) return;
+    if (!need('addr', 'Indiquez votre adresse de livraison') || !need('cp', 'Indiquez votre code postal')) return;
   }
-  if (!need('name', 'Ajoute ton nom') || !need('tel', 'Ajoute ton téléphone')) return;
+  if (!need('name', 'Indiquez votre nom') || !need('tel', 'Indiquez votre téléphone')) return;
   const t = totals();
   const o = { no: st.no++, t: Date.now(), name: form.name.trim(), tel: form.tel.trim(), mode, city, addr: form.addr.trim(), cp: form.cp.trim(), slot: t.sl ? t.sl.label : '', lines: cart.map(l => ({ ...l })), sub: t.sub, disc: t.disc, discL: t.discL, del: t.del, tot: t.tot, pay, comment: form.comment.trim(), st: 0, pts: on('loyalty') ? Math.floor(t.tot / 100) : 0 };
   const done = () => { st.orders.unshift(o); st.points += o.pts; save(); cart = []; form.comment = ''; form.promo = ''; closeAll(); renderCart(); sync(); location.hash = '#/commande/' + o.no; };
@@ -247,7 +247,7 @@ function drawModal() {
     cur.opts.map((g, gi) => `<div class="grp ${gi === miss ? 'miss' : ''}"><h4>${esc(g.name)}<em>${g.type === 'multi' ? 'jusqu’à ' + g.max : g.opt ? 'facultatif' : sel[gi].length ? '✓' : '1 au choix, obligatoire'}</em></h4><div class="opts">${g.choices.map((c, ci) => `<button class="${sel[gi].includes(ci) ? 'on' : ''}" aria-pressed="${sel[gi].includes(ci)}" data-g="${gi}" data-c="${ci}">${esc(c.n)}${c.p ? ` <small>+${E(cents(c.p))}</small>` : ''}</button>`).join('')}</div></div>`).join('');
   const b = $('#mAdd');
   b.disabled = miss > -1;
-  b.textContent = miss > -1 ? 'Choisis : ' + cur.opts[miss].name.replace(/^\d\.\s*/, '').toLowerCase() : 'Ajouter · ' + E(mPrice());
+  b.textContent = miss > -1 ? 'Choisissez : ' + cur.opts[miss].name.replace(/^\d\.\s*/, '').toLowerCase() : 'Ajouter · ' + E(mPrice());
 }
 
 /* ---------- carte ---------- */
@@ -268,7 +268,7 @@ function renderMenu() {
     } else {
       h += '<div class="grid">' + c.items.filter(it => on('combos') || !COMBOS.includes(it.n)).map(it => {
         const out = isOut(it);
-        return `<article class="item ${out ? 'out' : ''}" data-id="${it.id}">${it.b ? `<span class="badge ${it.b === 'Nouveau' ? 'new' : ''}">${it.b === 'Nouveau' ? 'New' : it.b}</span>` : ''}<div class="ph">${art(it)}</div><h3>${it.n}</h3>${it.pcs ? `<span class="pcs">${it.pcs}</span>` : ''}<p>${it.d || ''}</p><div class="row"><span class="price">${E(price(it))}</span>${out ? '<button class="add" disabled>Épuisé</button>' : on('ordering') ? `<button class="add" data-add="${it.id}" aria-label="Ajouter ${esc(it.n)}">Ajouter</button>` : ''}</div></article>`;
+        return `<article class="item ${out ? 'out' : ''}" data-id="${it.id}">${it.b ? `<span class="badge ${it.b === 'Nouveau' ? 'new' : ''}">${it.b}</span>` : ''}<div class="ph">${art(it)}</div><h3>${it.n}</h3>${it.pcs ? `<span class="pcs">${it.pcs}</span>` : ''}<p>${it.d || ''}</p><div class="row"><span class="price">${E(price(it))}</span>${out ? '<button class="add" disabled>Épuisé</button>' : on('ordering') ? `<button class="add" data-add="${it.id}" aria-label="Ajouter ${esc(it.n)}">Ajouter</button>` : ''}</div></article>`;
       }).join('') + '</div>';
     }
     return h + '</section>';
@@ -295,7 +295,7 @@ function renderTrack() {
   <p>${liv ? 'Livraison prévue' : 'Retrait au restaurant'} : <b>${o.slot}</b>.${liv ? `<br>${esc(o.addr)}, ${esc(o.cp)} ${esc(o.city)}` : '<br>54 boulevard Pasteur, Saint-Gratien'}<br>Un e-mail de confirmation t’est envoyé.</p>
   ${o.st === -1 ? `<div class="alert">Cette commande a été annulée par le restaurant. Appelle-nous au 07 59 64 57 42.</div>` : on('tracking') ? `<div class="panel" style="margin:18px 0"><h3>Suivi en direct</h3><div class="steps">${L.map((l, i) => `<div class="${i < o.st ? 'done' : i === o.st ? (o.st === 3 ? 'done' : 'done cur') : ''}">${l}</div>`).join('')}</div><p class="note" style="margin:8px 0 0">La page se met à jour toute seule dès que la cuisine avance.</p></div>` : ''}
   <div class="panel" style="margin:18px 0"><h3>Récapitulatif</h3><ul class="recap">${o.lines.map(l => `<li><span>${l.q} × ${esc(l.n)}${l.det ? `<small>${esc(l.det)}</small>` : ''}</span><b>${E(l.unit * l.q)}</b></li>`).join('')}${o.disc ? `<li class="pink"><span>${o.discL}</span><b>−${E(o.disc)}</b></li>` : ''}${liv ? `<li><span>Livraison</span><b>${o.del ? E(o.del) : 'Offerte'}</b></li>` : ''}<li><span class="disp" style="font-size:26px">Total</span><b class="disp" style="font-size:26px">${E(o.tot)}</b></li></ul></div>
-  ${on('loyalty') && o.pts ? `<div class="pts"><b>+${o.pts} points fidélité</b>Ton solde : ${st.points} points.</div>` : ''}
+  ${on('loyalty') && o.pts ? `<div class="pts"><b>+${o.pts} points fidélité</b>Votre solde : ${st.points} points.</div>` : ''}
   <div class="ctas" style="margin-top:22px"><a class="btn p" href="#carte">Retour à la carte</a>${on('reorder') ? `<button class="btn w" data-reorder="${o.no}">Recommander la même</button>` : ''}</div>`;
 }
 function reorder(no) {
@@ -379,14 +379,14 @@ function renderDemo() {
 }
 
 /* ---------- rendu global et navigation ---------- */
-const mq = (id, list) => { const a = list.filter(Boolean).map(t => `<span>${t}</span>`).join(''); $(id).innerHTML = a + a + a + a; };
+const mq = (id, list) => { if (!$(id)) return; const a = list.filter(Boolean).map(t => `<span>${t}</span>`).join(''); $(id).innerHTML = a + a + a + a; };
 function applyFlags() {
   $$('[data-f]').forEach(e => e.hidden = !on(e.dataset.f));
   $$('[data-nf]').forEach(e => e.hidden = on(e.dataset.nf));
   mq('#mq1', ['30 ans de savoir-faire', 'Cuit au feu de bois', 'Broche maison', 'Marinée 48 h', 'Frites maison', on('ordering') && 'Click & collect', 'Halal']);
   mq('#mq2', ['Mag Cheddar', 'Mag Fêta', 'Mag Börek', 'Mag Bomb', 'Pidé kebab', 'Tiramisu maison']);
   mq('#mq3', [on('ordering') ? 'Je commande' : 'Je réserve', 'À emporter', 'Sur place', 'Sans attendre', on('onlinePay') && 'Paiement en ligne']);
-  if (st.club && $('#clubForm')) $('#clubForm').innerHTML = '<p class="disp" style="font-size:30px;margin:0">Bienvenue dans le club 🔥</p>';
+  if (st.club && $('#clubForm')) $('#clubForm').innerHTML = '<p class="disp" style="font-size:30px;margin:0">Bienvenue dans le club</p>';
 }
 function route() {
   const h = location.hash, v = h.startsWith('#/restaurant') ? 'resto' : h.startsWith('#/commande/') ? 'track' : h.startsWith('#/legal') ? 'legal' : 'site';
@@ -473,14 +473,13 @@ $('#resForm').onsubmit = e => {
   e.preventDefault();
   const date = new Date(rDate.value + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
   st.res.unshift({ id: Date.now(), date, time: $('#rTime').value, pers: $('#rPers').value, name: $('#rName').value, tel: $('#rTel').value, msg: $('#rMsg').value, s: on('onlineBooking') ? 'confirmed' : 'pending' }); save();
-  const m = $('#resMsg'); m.hidden = false; m.textContent = on('onlineBooking') ? `C’est réservé pour le ${date} à ${$('#rTime').value}. Un SMS de confirmation t’est envoyé.` : `Demande envoyée pour le ${date} à ${$('#rTime').value}. Le restaurant te rappelle pour confirmer.`;
+  const m = $('#resMsg'); m.hidden = false; m.textContent = on('onlineBooking') ? `Table réservée le ${date} à ${$('#rTime').value}. Vous recevez un SMS de confirmation.` : `Demande envoyée pour le ${date} à ${$('#rTime').value}. Le restaurant vous rappelle pour confirmer.`;
   e.target.reset(); rDate.value = iso(new Date()); fillTimes();
 };
 const cf = $('#clubForm'); if (cf) cf.onsubmit = e => { e.preventDefault(); st.club = true; save(); applyFlags(); };
 
 /* ---------- horaires, apparitions, compteurs ---------- */
 $('#hours').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => `<div class="${d === new Date().getDay() ? 'today' : ''}"><span>${DAYS[d]}</span><span>${hrs(d)}</span></div>`).join('');
-$('#heroBowl').innerHTML = art(CRousty);
 $('#spotPic').innerHTML = art(CRousty) + `<span class="tagp">${E(price(CRousty))}</span>`;
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const rvIO = new IntersectionObserver(es => es.forEach(e => {
@@ -496,7 +495,7 @@ const rvIO = new IntersectionObserver(es => es.forEach(e => {
 $$('.rv').forEach(e => rvIO.observe(e));
 
 /* ---------- curseur personnalisé (ordinateur uniquement) ---------- */
-if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+if (false) {
   document.body.insertAdjacentHTML('beforeend', '<div class="cur cur-ring" aria-hidden="true"><span></span></div><div class="cur cur-dot" aria-hidden="true"></div>');
   const ring = $('.cur-ring'), pt = $('.cur-dot'), lab = ring.firstElementChild;
   const LABELS = [['.item:not(.out)', 'Je veux'], ['#spotPic, .visual', '🔥']];

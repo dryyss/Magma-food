@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#120E0C">
+<meta name="theme-color" content="#0E0E0E">
 <title>Magma Saint-Gratien · Au feu de bois &amp; artisanale</title>
 <meta name="description" content="Kebab artisanal cuit au feu de bois à Saint-Gratien : broche maison, frites maison, pidés. Maquette de présentation.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23F26A21'/%3E%3Cpath d='M50 18c4 14 22 22 18 42-3 14-14 20-18 20s-16-6-18-20c-2-12 6-18 8-26 4 8 10 10 10 10s-6-12 0-26Z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Baloo+2:wght@700;800&family=Yellowtail&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=Kaushan+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="magma.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -24,92 +25,85 @@
 <div id="site">
 <header class="nav">
   <a class="logo" href="#accueil" aria-label="Magma, accueil">
-    <svg aria-hidden="true"><use href="#lg"/></svg>
-    <span><b>Magma</b><small>Au feu de bois &amp; artisanale</small></span>
+    <span class="wm"><span class="r">Mag</span>ma</span>
+    <small>Au feu de bois &amp; artisanale</small>
   </a>
-  <a class="l" href="#carte">La carte</a>
-  <a class="l" href="#reserver">Réserver</a>
-  <a class="l" href="#infos">Infos</a>
+  <nav class="links" aria-label="Navigation principale">
+    <a class="l" href="#carte">La carte</a>
+    <a class="l" href="#reserver">Réserver</a>
+    <a class="l" href="#infos">Infos</a>
+  </nav>
   <button class="cartbtn" data-f="ordering" id="openCart" aria-label="Ouvrir le panier">Panier <span class="n" id="cartN">0</span></button>
 </header>
 
 <section class="hero" id="accueil">
   <div class="hero-photo" aria-hidden="true"></div>
   <div class="wrap">
-    <div>
-      <div class="hero-top">
-        <div class="status" aria-live="polite"><span class="dot" id="dot"></span><span id="statusTxt">…</span></div>
-        <span class="since">Kebab artisanal · Halal</span>
-      </div>
-      <h1 class="mega" aria-label="Magma : broche, braise, fait maison.">
-        <span class="kick" aria-hidden="true">Fait maison</span>
-        <span class="l1" aria-hidden="true">Broche.</span>
-        <span class="l2 stroke" aria-hidden="true">Braise.</span>
-        <span class="l3" aria-hidden="true">Magma.</span>
-      </h1>
-      <p class="lead">Viande marinée 48 h et cuite au feu de bois, frites maison, pâtes et pains faits sur place. <b>Sur place ou à emporter.</b></p>
-      <div class="ctas"><a class="btn p big" href="#carte" data-f="ordering">Je commande 🔥</a><a class="btn p big" href="#carte" data-nf="ordering">Voir la carte</a><a class="btn w" href="#reserver">Réserver</a></div>
-      <a class="phone" href="tel:+33759645742">07 59 64 57 42</a>
-      <div class="addr">54 boulevard Pasteur, Saint-Gratien</div>
+    <p class="eyebrow">Kebab artisanal · Saint-Gratien</p>
+    <h1>Le kebab cuit<br>au feu de bois.</h1>
+    <p class="lead">Broche maison marinée 48 heures, frites coupées sur place, pains et pâtes faits maison. Sur place ou à emporter.</p>
+    <div class="ctas">
+      <a class="btn p" href="#carte" data-f="ordering">Commander en ligne</a>
+      <a class="btn p" href="#carte" data-nf="ordering">Voir la carte</a>
+      <a class="btn o" href="#reserver">Réserver une table</a>
     </div>
-    <div class="visual">
-      <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><path id="ringp" d="M100,100 m-91,0 a91,91 0 1,1 182,0 a91,91 0 1,1 -182,0" fill="none"/><text><textPath href="#ringp" textLength="566">CUIT AU FEU DE BOIS ✦ BROCHE MAISON ✦ FRITES MAISON ✦ MARINÉE 48 H ✦</textPath></text></svg>
-      <div class="bowl" id="heroBowl"></div>
-      <div class="stk liv">Ouvert 7j/7 sauf lundi<small>11 h à 23 h · sur place, à emporter</small></div>
+    <div class="hero-info">
+      <span class="status" aria-live="polite"><span class="dot" id="dot"></span><span id="statusTxt">…</span></span>
+      <span>54 boulevard Pasteur</span>
+      <a href="tel:+33759645742">07 59 64 57 42</a>
     </div>
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true"><div class="track" id="mq1"></div></div>
-<div class="marquee alt" aria-hidden="true"><div class="track" id="mq2"></div></div>
+<section class="paper">
+  <div class="wrap facts3">
+    <div><b>30 ans</b><span>de métier dans le kebab</span></div>
+    <div><b>48 h</b><span>de marinade pour la broche</span></div>
+    <div><b>Fait maison</b><span>pains, pâtes, frites et sauces</span></div>
+  </div>
+</section>
 
-<section class="punch"><div class="wrap">
-  <p class="rv">30 ans</p>
-  <p class="rv s">de savoir-faire dans le kebab</p>
-  <p class="rv"><span class="pink">Broche</span> au feu de bois.</p>
-  <p class="rv"><span class="stroke">Frites</span> maison.</p>
-  <p class="rv q">Une fois que t’as goûté, <b>tu reviens.</b></p>
-</div></section>
-
-<section class="spot" id="crousty"><div class="wrap">
-  <div class="pic rv" id="spotPic"></div>
-  <div class="rv d1">
-    <span class="kick">La signature</span>
-    <h2>Mag<br>Cheddar<small>Le plus commandé de la maison.</small></h2>
-    <p>Viande de notre <strong>broche maison cuite au feu de bois</strong>, sauce cheddar fondu, frites maison. Aussi en version Fêta ou Spicy.</p>
-    <button class="btn p big" id="spotBtn">Je le veux 🔥</button>
+<section class="spot" id="signature"><div class="wrap">
+  <div class="pic" id="spotPic"></div>
+  <div class="txt">
+    <p class="eyebrow">Le plus commandé</p>
+    <h2>Mag Cheddar</h2>
+    <p>La viande de notre broche, cuite au feu de bois, nappée de cheddar fondu. Servi avec des frites maison. Existe aussi en Fêta et en Spicy.</p>
+    <button class="btn p" id="spotBtn">Je le commande</button>
   </div>
 </div></section>
 
 <section class="how" data-f="ordering"><div class="wrap">
-  <h2 class="sec-t rv">Commander,<br><span class="pink">c’est simple</span></h2>
-  <p class="sec-s rv">Trois étapes. Pas de commission, pas d’attente au comptoir.</p>
-  <div class="hsteps">
-    <div class="hstep rv"><div class="n" aria-hidden="true">1</div><h3>Choisis</h3><p>Ton sandwich, ton assiette ou ton pidé, directement sur la carte.</p></div>
-    <div class="hstep rv d1"><div class="n" aria-hidden="true">2</div><h3>Donne ton heure</h3><p>Dis-nous à quelle heure tu passes. Ta commande est prête quand tu arrives.</p></div>
-    <div class="hstep rv d2"><div class="n" aria-hidden="true">3</div><h3>Régale-toi</h3><p><span data-f="onlinePay">Paie en ligne ou sur place. </span>On lance la broche, tu n’as plus qu’à passer la récupérer.</p></div>
-  </div>
-  <div class="facts rv">
-    <div class="fact"><b>30 ans</b><span>De savoir-faire</span></div>
-    <div class="fact"><b>48 h</b><span>De marinade</span></div>
-    <div class="fact"><b>6/7</b><span>De 11 h à 23 h</span></div>
-    <div class="fact"><b>0 %</b><span>De commission</span></div>
-  </div>
+  <h2>Commander en ligne</h2>
+  <ol class="steps">
+    <li><b>1. Choisissez</b><span>Votre sandwich, votre assiette ou votre pidé sur la carte.</span></li>
+    <li><b>2. Donnez une heure</b><span>Votre commande est prête quand vous arrivez.</span></li>
+    <li><b>3. Récupérez</b><span><span data-f="onlinePay">Payée en ligne ou sur place. </span>Sans attente au comptoir, sans commission.</span></li>
+  </ol>
 </div></section>
 
-<div class="carte-h" id="carte"><div class="wrap"><h2 class="rv"><span class="stroke">La</span> carte</h2></div></div>
+<div class="carte-h" id="carte"><div class="wrap"><h2>La carte</h2></div></div>
 <div class="menuzone">
   <nav class="cats" aria-label="Rubriques de la carte"><div id="catNav"></div></nav>
   <main class="wrap" id="menu"></main>
 </div>
 
-<div class="marquee teal" aria-hidden="true" style="margin-top:70px"><div class="track" id="mq3"></div></div>
+<section class="gallery"><div class="wrap">
+  <div class="gh"><h2>Sur la broche</h2><a href="https://www.instagram.com/magma_restaurants/" target="_blank" rel="noopener">@magma_restaurants</a></div>
+  <div class="gg">
+    <img src="assets/photos/broche-feu.jpg" alt="La broche au-dessus du feu de bois" loading="lazy">
+    <img src="assets/photos/pide.jpg" alt="Pidé maison" loading="lazy">
+    <img src="assets/photos/lahmacun-kebab.jpg" alt="Lahmacun garni de kebab" loading="lazy">
+    <img src="assets/photos/assiette-broche.jpg" alt="Assiette kebab devant la broche" loading="lazy">
+    <img src="assets/photos/menu-frites.jpg" alt="Sandwich sauce blanche et frites maison" loading="lazy">
+    <img src="assets/photos/assiette-cheddar.jpg" alt="Assiette cheddar, boulgour et salade" loading="lazy">
+  </div>
+</div></section>
 
 <div class="wrap">
-
   <section class="block" id="reserver">
-    <h2 class="rv">On vient<br><span class="pink">se faire plaisir</span></h2>
-    <p class="sub">Réserve ta table, en salle ou en terrasse. Un anniversaire, un groupe ? Dis-le-nous dans le message.</p>
+    <h2>Réserver une table</h2>
+    <p class="sub">En salle ou en terrasse. Pour un anniversaire ou un groupe, précisez-le dans le message.</p>
     <div class="panel" style="margin-top:20px">
       <form class="res" id="resForm">
         <label>Date<input type="date" required id="rDate"></label>
@@ -125,11 +119,11 @@
   </section>
 
   <section class="block" id="infos">
-    <h2 class="rv">Infos pratiques</h2>
+    <h2>Infos pratiques</h2>
     <p class="sub">54 boulevard Pasteur, 95210 Saint-Gratien · <a href="tel:+33759645742">07 59 64 57 42</a> · <a href="https://www.google.com/maps/dir/?api=1&destination=54+boulevard+Pasteur+95210+Saint-Gratien" target="_blank" rel="noopener">Itinéraire</a></p>
     <div class="infos">
       <div class="panel"><h3>Horaires</h3><div class="hours" id="hours"></div></div>
-      <div class="panel"><h3>Paiement</h3><div class="chips"><span>Carte bancaire</span><span>Espèces</span><span>Titres-restaurant</span><span>Swile</span><span>Pluxee</span></div><div data-f="reviews" style="margin-top:18px"><h3>Avis Google</h3><p style="margin:0">Note et derniers avis Google affichés ici en direct.</p></div></div>
+      <div class="panel"><h3>Paiement</h3><div class="chips"><span>Carte bancaire</span><span>Espèces</span><span>Titres-restaurant</span><span>Swile</span><span>Pluxee</span></div><div data-f="reviews" style="margin-top:18px"><h3>Avis Google</h3><p style="margin:0">La note et les derniers avis Google s’affichent ici.</p></div></div>
       <div class="panel"><h3>Sur place</h3><div class="chips"><span>Salle</span><span>Terrasse</span><span>Accès PMR</span><span>Halal</span><span>Menus enfants</span></div></div>
     </div>
   </section>
@@ -137,23 +131,19 @@
 
 <footer>
   <div class="wrap">
-    <div class="fcta">
-      <h2>T’as faim ?<br><span class="pink">La broche tourne.</span></h2>
-      <div class="ctas"><a class="btn p big" href="#carte" data-f="ordering">Je commande 🔥</a><a class="btn p big" href="#reserver" data-nf="ordering">Réserver</a><a class="btn o" href="tel:+33759645742">07 59 64 57 42</a></div>
-    </div>
     <div class="fcols">
       <div class="fbrand">
-        <a class="logo" href="#accueil" aria-label="Magma, retour en haut"><svg aria-hidden="true"><use href="#lg"/></svg><span><b>Magma</b><small>Au feu de bois &amp; artisanale</small></span></a>
-        <p>Kebab artisanal à Saint-Gratien, 30 ans de savoir-faire. Broche maison cuite au feu de bois, frites maison, pâtes et pains faits sur place.</p>
+        <a class="logo" href="#accueil" aria-label="Magma, retour en haut"><span class="wm"><span class="r">Mag</span>ma</span><small>Au feu de bois &amp; artisanale</small></a>
+        <p>Kebab artisanal à Saint-Gratien. Broche maison cuite au feu de bois, frites maison, pains et pâtes faits sur place.</p>
       </div>
       <div>
-        <h4>Le resto</h4>
-        <ul><li><a href="#carte">La carte</a></li><li><a href="#reserver">Réserver une table</a></li><li><a href="#infos">Infos pratiques</a></li></ul>
+        <h4>Le restaurant</h4>
+        <ul><li><a href="#carte">La carte</a></li><li><a href="#reserver">Réserver une table</a></li><li><a href="#infos">Infos pratiques</a></li><li><a href="https://www.instagram.com/magma_restaurants/" target="_blank" rel="noopener">Instagram</a></li></ul>
       </div>
       <div>
         <h4>Nous trouver</h4>
         <p>54 boulevard Pasteur<br>95210 Saint-Gratien</p>
-        <ul><li><a href="https://www.google.com/maps/dir/?api=1&destination=54+boulevard+Pasteur+95210+Saint-Gratien" target="_blank" rel="noopener">Itinéraire →</a></li><li><a href="tel:+33759645742">07 59 64 57 42</a></li></ul>
+        <ul><li><a href="https://www.google.com/maps/dir/?api=1&destination=54+boulevard+Pasteur+95210+Saint-Gratien" target="_blank" rel="noopener">Itinéraire</a></li><li><a href="tel:+33759645742">07 59 64 57 42</a></li></ul>
       </div>
       <div>
         <h4>Aujourd’hui</h4>
@@ -167,9 +157,8 @@
     </div>
   </div>
   <p class="fdemo">Maquette de présentation. Commandes et paiements simulés.</p>
-  <div class="fword" aria-hidden="true">Magma</div>
 </footer>
-<div class="mbar"><a class="btn p big" href="#carte" id="mbarBtn">Je commande 🔥</a></div>
+<div class="mbar"><a class="btn p" href="#carte" id="mbarBtn">Commander</a></div>
 </div>
 
 <!-- ===================== CONFIRMATION ET SUIVI ===================== -->

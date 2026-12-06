@@ -42,7 +42,7 @@ const MENU = [
   { n: 'Tenders', p: 4, d: 'Poulet croustillant.', ic: 'fries' },
   { n: 'Sticks mozzarella', p: 4.5, d: 'Fondants à cœur.', ic: 'fries' },
   { n: 'Onion rings', p: 3.5, d: '', ic: 'fries' },
-  { n: 'Nuggets', p: 3.5, pcs: '4 pièces', d: '', img: P + 'nuggets.jpg' }] },
+  { n: 'Nuggets', p: 3.5, pcs: '4 pièces', d: '' }] },
  { id: 'bowls', name: 'Bowls et box', sub: '', items: [
   { n: 'Mag Bowl Veau', p: 12.5, d: 'Broche maison au feu de bois.', ic: 'plate' },
   { n: 'Mag Bowl Veau menu', p: 14, d: 'Avec boisson.', ic: 'plate', opts: [BOISSON] },
@@ -54,7 +54,7 @@ const MENU = [
   { n: 'Salade Burrata', p: 8.5, d: 'Crudités et burrata crémeuse.', ic: 'salad' }] },
  { id: 'kids', name: 'Kids', sub: 'Frites maison, Capri-Sun et compote.', items: [
   { n: 'Menu Mag Kid Veau', p: 7.5, d: 'Broche maison dans un mini pain.', ic: 'sandwich' },
-  { n: 'Menu Mag Kid Nuggets', p: 7.5, d: 'Nuggets et frites maison.', img: P + 'nuggets.jpg' }] },
+  { n: 'Menu Mag Kid Nuggets', p: 7.5, d: 'Nuggets et frites maison.' }] },
  { id: 'desserts', name: 'Desserts', sub: '', items: [
   { n: 'Glace à l’italienne', p: 3, d: 'Nature, avec topping ou nappage.', ic: 'dessert', opts: [{ name: 'Format', type: 'one', choices: [{ n: 'Nature' }, { n: 'Avec topping', p: .5 }, { n: 'Topping et nappage', p: 1 }] }] },
   { n: 'Tiramisu maison', p: 4, d: 'Kinder Bueno, Nutella Oreo, Pistache framboise, Caramel Daim…', ic: 'dessert', opts: [{ name: 'Parfum', type: 'one', choices: ['Nutella Granola', 'Fraise chocolat blanc', 'Nutella Oreo', 'Pistache framboise', 'Nutella Speculoos', 'Kinder Bueno', 'Caramel Daim', 'Mangue coco'].map(n => ({ n })) }] },
